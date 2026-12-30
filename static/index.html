@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeneRx: genomic data and personalized prescriptions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ LOGIN / REGISTER ============ -->
+<main id="auth" class="auth">
+  <div class="auth-box">
+    <h1 class="brand">Gene<b>Rx</b></h1>
+    <p class="muted">Store patient genomic results and prescribe with them in mind.</p>
+    <form id="authForm">
+      <label id="nameRow" hidden>Full name <input name="full_name" autocomplete="name"></label>
+      <label>Email <input name="email" type="email" required autocomplete="email"></label>
+      <label>Password <input name="password" type="password" minlength="8" required autocomplete="current-password"></label>
+      <button class="btn" id="authBtn">Log in</button>
+    </form>
+    <button class="link" id="authSwitch">New here? Create a doctor account</button>
+  </div>
+</main>
+
+<!-- ============ MAIN APP ============ -->
+<div id="app" class="shell" hidden>
+  <nav class="side">
+    <h1 class="brand">Gene<b>Rx</b></h1>
+    <a href="#" data-nav="dashboard">Dashboard</a>
+    <a href="#" data-nav="patients">Patients</a>
+    <a href="#" data-nav="reference">Drug and gene guide</a>
+    <div class="side-foot"><span id="who"></span><button class="link" id="logout">Log out</button></div>
+  </nav>
+
+  <main class="content">
+    <section class="view" id="dashboard"></section>
+    <section class="view" id="patients"></section>
+    <section class="view" id="patient"></section>
+    <section class="view" id="reference"></section>
+    <p class="notice">Learning project. Guideline rules are simplified and are not medical advice.</p>
+  </main>
+</div>
+
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
